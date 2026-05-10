@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Comic {
+  id          String @id @default(cuid())
+  localUserId String
+
+  topic      String
+  childAge   String
+  linesCount Int
+  tenses     String
+
+  title      String
+  promptHash String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  panels ComicPanel[]
+
+  @@index([localUserId])
+}
+
+model ComicPanel {
+  id      String @id @default(cuid())
+  comicId String
+
+  order       Int
+  speaker     String
+  text        String
+  imagePrompt String
+  imageUrl    String?
+
+  comic Comic @relation(fields: [comicId], references: [id], onDelete: Cascade)
+
+  @@index([comicId])
+}

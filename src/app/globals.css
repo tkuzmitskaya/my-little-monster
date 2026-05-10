@@ -3,13 +3,24 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --primary-pink: #F66C89;
+  --secondary-pink: #F27798;
+  --dark-teal: #013440;
+  --deep-blue: #234D68;
+  --muted-blue-gray: #566B81;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-primary-pink: var(--primary-pink);
+  --color-secondary-pink: var(--secondary-pink);
+  --color-dark-teal: var(--dark-teal);
+  --color-deep-blue: var(--deep-blue);
+  --color-muted-blue-gray: var(--muted-blue-gray);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-beachday: var(--font-beachday);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -23,4 +34,19 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
 }
