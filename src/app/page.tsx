@@ -10,7 +10,14 @@ async function getLatestComic(localUserId: string | undefined) {
   try {
     if (localUserId) {
       const userComic = await prisma.comic.findFirst({
-        where: { localUserId },
+        where: { 
+          localUserId,
+          panels: {
+            some: {
+              imageUrl: { not: null }
+            }
+          }
+        },
         orderBy: { createdAt: 'desc' },
         include: {
           panels: {
@@ -33,6 +40,13 @@ async function getLatestComic(localUserId: string | undefined) {
     }
 
     const anyComic = await prisma.comic.findFirst({
+      where: {
+        panels: {
+          some: {
+            imageUrl: { not: null }
+          }
+        }
+      },
       orderBy: { createdAt: 'desc' },
       include: {
         panels: {
