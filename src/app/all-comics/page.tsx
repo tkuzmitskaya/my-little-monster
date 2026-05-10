@@ -1,5 +1,7 @@
+'use client';
+
 import Link from 'next/link';
-import { prisma } from '@/lib/prisma';
+import { useEffect, useState } from 'react';
 import ComicCard from '@/app/components/ComicCard';
 
 type Comic = {
@@ -12,48 +14,34 @@ type Comic = {
   firstPanelImage: string | null;
 };
 
-async function getAllComics(): Promise<Comic[]> {
-  try {
-    const comics = await prisma.comic.findMany({
-      orderBy: {
-        createdAt: 'desc',
-      },
-      select: {
-        id: true,
-        title: true,
-        topic: true,
-        tenses: true,
-        childAge: true,
-        createdAt: true,
-        panels: {
-          orderBy: {
-            order: 'asc',
-          },
-          select: {
-            imageUrl: true,
-          },
-          take: 1,
-        },
-      },
-    });
+export default function AllComicsPage() {
+  const [comics, setComics] = useState<Comic[]>([]);
+  const [loading, setLoading] = useState(true);
 
-    return comics.map(comic => ({
-      id: comic.id,
-      title: comic.title,
-      topic: comic.topic,
-      tenses: comic.tenses,
-      childAge: comic.childAge,
-      createdAt: comic.createdAt.toISOString(),
-      firstPanelImage: comic.panels[0]?.imageUrl || null,
-    }));
-  } catch (error) {
-    console.error('Error fetching comics:', error);
-    return [];
+  useEffect(() => {
+    fetch('/api/all-comics')
+      .then((res) => res.json())
+      .then((data) => {
+        setComics(data.comics || []);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error('Error fetching comics:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#4431bd] to-[#2a1b3d] px-4 py-8 sm:py-12">
+        <main className="mx-auto max-w-4xl">
+          <div className="flex items-center justify-center py-12">
+            <div className="size-16 animate-spin rounded-full border-4 border-white border-t-transparent" />
+          </div>
+        </main>
+      </div>
+    );
   }
-}
-
-export default async function AllComicsPage() {
-  const comics = await getAllComics();
 
   // Group comics by age
   const comicsByAge = comics.reduce(

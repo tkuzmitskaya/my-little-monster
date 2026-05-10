@@ -34,6 +34,7 @@ export default function HeroImage({ initialComic }: HeroImageProps) {
                       fill
                       className="object-cover"
                       unoptimized
+                      priority
                     />
                   </div>
                 ) : (
